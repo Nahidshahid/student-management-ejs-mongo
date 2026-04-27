@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>All Students</title></head>
+<body>
+  <h2>Student List</h2>
+  <a href="/add">+ Add New Student</a>
+  <br><br>
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Course</th>
+      <th>Action</th>
+    </tr>
+    <% students.forEach(student => { %>
+    <tr>
+      <td><%= student.name %></td>
+      <td><%= student.email %></td>
+      <td><%= student.course %></td>
+      <td>
+        <form action="/delete/<%= student._id %>" method="POST">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    <% }) %>
+  </table>
+</body>
+</html>
